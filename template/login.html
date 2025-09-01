@@ -4,18 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login | Chatbot</title>
-  <!-- Correct relative path -->
+  <!-- Correct relative path to CSS -->
   <link rel="stylesheet" href="../static/login.css">
 
   <!-- Firebase SDK -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-    import { 
-      getAuth, 
-      signInWithPopup, 
-      GoogleAuthProvider, 
-      signInWithEmailAndPassword 
-    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+    import { getAuth, signInWithPopup, GoogleAuthProvider } 
+      from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
     // Firebase Config
     const firebaseConfig = {
@@ -31,7 +27,7 @@
     // Initialize Firebase
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
-    auth.languageCode = 'en'
+    auth.languageCode = 'en';
     const provider = new GoogleAuthProvider();
 
     // Google Login
@@ -40,29 +36,11 @@
         .then((result) => {
           const user = result.user;
           alert(`Welcome, ${user.displayName}!`);
-          window.location.href = "chat.html"; 
+          window.location.href = "index.html"; 
         })
         .catch((error) => {
           console.error("Google login error:", error.message);
           alert("Google login failed!");
-        });
-    };
-
-    // Email/Password Login
-    window.emailLogin = function (event) {
-      event.preventDefault();
-      const email = document.getElementById("email").value;
-      const password = document.getElementById("password").value;
-
-      signInWithEmailAndPassword(auth, email, password)
-        .then((userCredential) => {
-          const user = userCredential.user;
-          alert(`Welcome, ${user.email}!`);
-          window.location.href = "chat.html";
-        })
-        .catch((error) => {
-          console.error("Email login error:", error.message);
-          alert("Email login failed! Check your credentials.");
         });
     };
   </script>
@@ -74,21 +52,8 @@
       <h2>Welcome</h2>
       <p class="subtitle">Use your Google Account</p>
 
-      <!-- Google Login -->
+      <!-- Google Login Only -->
       <button onclick="googleLogin()" class="btn google">Sign in with Google</button>
-
-      <div class="divider">or</div>
-
-      <!-- Email/Password Form -->
-      <form onsubmit="emailLogin(event)">
-        <input type="email" id="email" placeholder="Email" required>
-        <input type="password" id="password" placeholder="Password" required>
-        <button type="submit" class="btn primary">Sign In</button>
-      </form>
-
-      <p class="signup-text">
-        Don’t have an account? <a href="signup.html">Sign Up</a>
-      </p>
     </div>
   </div>
 </body>
