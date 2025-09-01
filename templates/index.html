@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot UI</title>
+    <!-- 
+        This is the correct Flask syntax for linking to a CSS file.
+    -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style1.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="chat-header">
+        <h2>HELLO CHATBOT :)</h2>
+        <div class="user-profile">
+            <img src="{{ user.picture }}" alt="Profile Picture" class="user-icon">
+            <!-- 
+                MODIFICATION:
+                The user's name has been replaced with the static text "PY_LINE".
+            -->
+            <span>PY_LINE</span>
+            <a href="{{ url_for('logout') }}" class="logout-link">Logout</a>
+        </div>
+    </header>
+
+    <!-- Chat Area -->
+    <main class="chat-area">
+        <!-- This is where messages or flowcharts will appear -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="chat-footer">
+        <p>Welcome back, what shall we visualize today!?</p>
+        <div class="button-group">
+            <button>Generate Code</button>
+            <button>Generate Flowchart</button>
+        </div>
+    </footer>
+</body>
+</html>
+
