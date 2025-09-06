@@ -1,42 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chatbot UI</title>
-    <!-- 
-        This is the correct Flask syntax for linking to a CSS file.
-    -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='style1.css') }}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat UI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style1.css') }}">
 </head>
 <body>
-    <!-- Header -->
-    <header class="chat-header">
-        <h2>HELLO CHATBOT :)</h2>
-        <div class="user-profile">
-            <img src="{{ user.picture }}" alt="Profile Picture" class="user-icon">
-            <!-- 
-                MODIFICATION:
-                The user's name has been replaced with the static text "PY_LINE".
-            -->
-            <span>PY_LINE</span>
-            <a href="{{ url_for('logout') }}" class="logout-link">Logout</a>
-        </div>
-    </header>
 
-    <!-- Chat Area -->
-    <main class="chat-area">
-        <!-- This is where messages or flowcharts will appear -->
-    </main>
+  <!-- Top bar -->
+  <div class="top-bar">
+    <h2>HELLO CHATBOT :)</h2>
+    <div class="user-info">
+      <div class="profile-circle">C</div>
+      <div>
+        <div class="username">PY_LINE</div>
+        <a href="#" class="logout">Logout</a>
+      </div>
+    </div>
+  </div>
 
-    <!-- Footer -->
-    <footer class="chat-footer">
-        <p>Welcome back, what shall we visualize today!?</p>
-        <div class="button-group">
-            <button>Generate Code</button>
-            <button>Generate Flowchart</button>
-        </div>
-    </footer>
+  <!-- Chat area -->
+  <div class="chat-area" id="chatArea">
+    {% if response %}
+      <div class="bot-message">{{ response }}</div>
+    {% endif %}
+  </div>
+
+  <!-- Input form -->
+  <form class="input-area" method="POST">
+    <input type="text" name="prompt" placeholder="Type your prompt here..." required>
+    <button type="submit" class="btn" name="action" value="code">Generate Code</button>
+    <button type="submit" class="btn" name="action" value="flowchart">Generate Flowchart</button>
+  </form>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-text">Welcome back, what shall we visualize today?</div>
+  </div>
+
 </body>
 </html>
-
