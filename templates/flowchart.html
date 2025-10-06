@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code & Flowchart</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style3.css') }}">
+</head>
+<body>
+
+  <div class="nav-bar">
+    <div class="nav-bar-left">
+      <a href="{{ url_for('chatbot') }}" class="nav-link">Home</a>
+      <!-- Form to go back to the code-only view -->
+      <form method="POST" action="{{ url_for('chatbot') }}" style="margin: 0; padding: 0; display: inline;">
+          <input type="hidden" name="prompt" value="{{ prompt }}">
+          <button type="submit" name="action" value="code" class="nav-link-button">Code</button>
+      </form>
+    </div>
+    
+    <div class="user-info">
+      <div class="profile-circle">
+        {{ user['name'][0] if user and 'name' in user else '?' }}
+      </div>
+      <span class="username">
+        {{ user['name'] if user and 'name' in user else 'Guest' }}
+      </span>
+      <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+    </div>
+  </div>
+
+  <div class="content-area">
+    <!-- Left Panel for Code -->
+    <div class="panel code-panel">
+      <div class="panel-header">
+        <span>source code</span>
+      </div>
+      <pre class="panel-content code-block"><code>{{ code|safe }}</code></pre>
+    </div>
+
+    <!-- Right Panel for Flowchart -->
+    <div class="panel flowchart-panel">
+      <div class="panel-header">
+        <span>panel for flowchart generation</span>
+      </div>
+      <pre class="panel-content flowchart-block">{{ flowchart|safe }}</pre>
+    </div>
+  </div>
+
+</body>
+</html>

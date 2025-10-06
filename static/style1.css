@@ -1,7 +1,7 @@
 body {
   margin: 0;
   padding: 0;
-  background-color: #0f1c2e; /* dark navy */
+  background-color: #0f1c2e;
   color: #ffffff;
   font-family: Arial, sans-serif;
   display: flex;
@@ -11,7 +11,7 @@ body {
 
 /* Top bar */
 .top-bar {
-  background-color: #182940; /* slightly lighter navy */
+  background-color: #182940;
   padding: 15px;
   display: flex;
   justify-content: space-between;
@@ -56,7 +56,7 @@ body {
 
 /* Chat area */
 .chat-area {
-  flex: 1; /* take all remaining space */
+  flex: 1;
   padding: 20px;
   background-color: #0f1c2e;
   overflow-y: auto;
@@ -66,10 +66,13 @@ body {
 .input-area {
   background-color: #182940;
   padding: 10px;
+  border-top: 1px solid #223349;
+}
+
+.input-area form {
   display: flex;
   gap: 10px;
   align-items: center;
-  border-top: 1px solid #223349;
 }
 
 .input-area input {

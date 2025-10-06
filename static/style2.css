@@ -1,3 +1,4 @@
+/* General body styles */
 body {
   margin: 0;
   padding: 0;
@@ -6,20 +7,60 @@ body {
   font-family: "Consolas", monospace;
 }
 
-/* Top bar */
-.top-bar {
-  background: linear-gradient(90deg, #1e293b, #334155);
-  padding: 15px;
+/* Nav bar */
+.nav-bar {
+  background: #1e293b;
+  padding: 10px 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   color: #f8fafc;
+  border-bottom: 1px solid #334155;
 }
 
-.top-bar h2 {
-  margin: 0;
-  font-size: 20px;
-  font-weight: bold;
+.nav-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* Space between home link and title */
+}
+
+/* Nav link styles */
+.nav-link {
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 16px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Button styled to look like a nav link */
+.nav-link-button {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font-family: inherit;
+    font-size: 16px;
+    color: #94a3b8;
+    cursor: pointer;
+    padding-bottom: 5px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease-in-out;
+}
+
+
+.nav-link.active,
+.nav-link:hover,
+.nav-link-button:hover {
+  color: #f8fafc;
+  border-bottom-color: #3b82f6;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .profile-circle {
@@ -48,49 +89,82 @@ body {
   text-decoration: none;
 }
 
-/* Chat area */
-.chat-area {
+/* Content area */
+.content-area {
   padding: 20px;
-  min-height: calc(100vh - 110px);
 }
 
-.bot-message {
-  background: #1e293b;
+/* New styles for the query bar */
+.query-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1e293b;
+  color: #94a3b8;
   padding: 10px 15px;
   border-radius: 6px;
-  margin-bottom: 15px;
-  font-size: 14px;
-  color: #cbd5e1;
-  font-style: italic;
+  margin-bottom: 20px;
+  border: 1px solid #334155;
 }
 
-/* Code block */
+.play-icon {
+  color: #e2e8f0;
+  cursor: pointer;
+}
+
+/* New styles for the code console */
+.code-console {
+  background-color: #1e293b;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  overflow: hidden;
+}
+
+.console-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 15px;
+  color: #94a3b8;
+  border-bottom: 1px solid #334155;
+}
+
+.console-title {
+  font-size: 14px;
+}
+
+.console-icons {
+  display: flex;
+  gap: 15px;
+  font-size: 16px;
+  color: #e2e8f0;
+}
+
+/* Updated styles for the code block */
 .code-block {
-  background: #0f172a;
+  background: #020617;
   color: #e2e8f0;
   padding: 20px;
-  border-radius: 10px;
+  margin: 0;
+  border-radius: 0 0 6px 6px;
   font-size: 15px;
   line-height: 1.6;
   white-space: pre-wrap;
   word-wrap: break-word;
-  box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
 }
-
-/* Code highlighting */
-.code-block .keyword { color: #3b82f6; font-weight: bold; }  /* blue */
-.code-block .function { color: #22c55e; } /* green */
-.code-block .string { color: #a855f7; }   /* purple */
-.code-block .number { color: #facc15; }   /* yellow */
 
 /* Footer */
 .footer {
   background: #1e293b;
   padding: 10px 20px;
   text-align: center;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
 }
 
 .footer-text {
   font-size: 13px;
   color: #94a3b8;
 }
+
