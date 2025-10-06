@@ -1,0 +1,5 @@
+Flask
+Flask-Dance[google]
+firebase-admin
+google-generativeai
+python-dotenv
